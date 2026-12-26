@@ -88,3 +88,63 @@ if(OR){$('#tgir').onclick=()=>koyeGir(()=>OR.kodla($('#tkod').value));$('#tkod')
 s=open(D+'index.html',encoding='utf8').read()
 s=s.replace("</style></head>","#et .oyn{color:#bff3ec;font-size:16px}.bosis{background:var(--kag);border-radius:14px;padding:14px 16px;box-shadow:0 4px 14px #2c1d1455;font:700 16px/1.2 \"Baloo 2\",sans-serif}#tasi{margin-top:8px}#tasi summary{min-height:44px;display:flex;align-items:center;cursor:pointer}#koyde{margin-bottom:10px}\n</style></head>")
 open(D+'index.html','w',encoding='utf8').write(s)
+
+# --- köy yönetimi, ortak mevki adları, komşu pazarı ve imece
+yama('oyun.js',[
+(" O.ad=i=>{const S=O.S;if("," O.ad=i=>{const S=O.S,sh=S&&S.tar[i];if(sh&&sh.o[0]=='p'&&sh.ad)return sh.ad;if("),
+("O.S&&O.S.degil&&O.S.degil[i]);","(O.S?O.S.degil:O.ortak?.koy?.harita.degil)?.[i]);"),
+])
+yama('arayuz.js',[
+("const adDuz=(t,i)=>`","// ortak köyde bina adını yalnız yönetici, tarla adını yalnız sahibi yazar\nconst adOlur=(t,i)=>!OR||(t=='e'?OR.yon():O.S.tar[i]?.o=='ben');\nconst adDuz=(t,i)=>!adOlur(t,i)?'':`"),
+("else ac({t:'yer',x:r.x,z:r.z})};","else if(OR&&!OR.yon()){if(pan)kapat()}else ac({t:'yer',x:r.x,z:r.z})};"),
+("if(kay?.degil?.[r.i])","if(OR&&O.evDegil(r.i))return tost('Bu bina ev değil, başka bir ev seç.','kotu');if(kay?.degil?.[r.i])"),
+(" degil:d=>{const m="," degil:d=>{if(!adOlur('e'))return;const m="),
+("'Yeniden ev sayılıyor.','iyi');etYaz()}","'Yeniden ev sayılıyor.','iyi');haritaKaydet();etYaz()}"),
+(",ad:d=>{const v=",",ad:d=>{if(!adOlur(d.t,d.n))return;const v="),
+("else delete m[d.n];etYaz()}","else delete m[d.n];if(d.t=='e')haritaKaydet();etYaz()}"),
+("mevki:()=>{const v=","mevki:()=>{if(!adOlur('e'))return;const v="),
+("tost(v+' haritaya yazıldı.','iyi');etYaz()","tost(v+' haritaya yazıldı'+(OR?', bütün köy görecek.':'.'),'iyi');haritaKaydet();etYaz()"),
+("mevSil:d=>{O.S.mevki.splice(+d.n,1);etYaz()}","mevSil:d=>{if(!adOlur('e'))return;O.S.mevki.splice(+d.n,1);haritaKaydet();etYaz()}"),
+(" if(s){L.push([K.b[s.ev][0]"," if(OR&&!s&&OR.koy){const h=OR.koy.harita;for(const m of h.mevki)L.push([m.x,m.z,10,m.ad,'mev',9999]);for(const i in h.evAd)if(!O.ozel[i]&&!OR.evSahip(i))L.push([K.b[i][0],K.b[i][1],13,h.evAd[i],'',500])}\n if(s){L.push([K.b[s.ev][0]"),
+("aria-pressed=\"${A=='al'}\">Al</button></div><div>`;","aria-pressed=\"${A=='al'}\">Al</button>${OR?`<button data-e=\"sek\" data-n=\"kom\" aria-pressed=\"${A=='kom'}\">Komşular${OR.koy.ilan.some(q=>q.kim!=OR.kim.id)?' ('+OR.koy.ilan.filter(q=>q.kim!=OR.kim.id).length+')':''}</button>`:''}</div><div>`;if(OR&&A=='kom')return h+komPazar(s)+'</div>';"),
+("s.imece>0?'Köylü yardımda, '","s.imece>0?(OR?'Yardım sürüyor, ':'Köylü yardımda, ')"),
+("Çağır, 5.000 ₺</button>`)","Çağır, 5.000 ₺</button>`)+(OR?imeceSat(s):'')"),
+("const oyuncular=()=>{","""// --- ortak köy: komşu pazarı, imece ve yönetim ekranları
+const haritaKaydet=()=>{if(OR)OR.haritaYaz()},kisiAd=id=>OR.koy.kisi[id]?.ad||'Komşun',malAd=(k,n)=>adet(k,n)+' '+MAL[k].ad.toLocaleLowerCase('tr');
+const komPazar=s=>{const B=OR.koy.ilan.filter(q=>q.kim==OR.kim.id),L=OR.koy.ilan.filter(q=>q.kim!=OR.kim.id);
+ return(L.length?L.map(q=>`<div class="sat">${ik(q.mal)}<div><h3>${malAd(q.mal,q.n)}</h3><p>${esc(kisiAd(q.kim))} satıyor, birimi ${bir1(q.fiyat/q.n)} ₺. Pazarda ${bir1(O.fiyat(q.mal))} ₺</p></div><button class="k" data-e="ilanAl" data-n="${q.id}" ${s.para<q.fiyat?'disabled':''}>${O.tl(q.fiyat)}</button></div>`).join(''):'<p class="sol" style="padding:8px 0">Komşuların satışa koyduğu bir şey yok.</p>')
+ +(B.length?'<h3>Senin ilanların</h3>'+B.map(q=>`<div class="sat">${ik(q.mal)}<div><h3>${malAd(q.mal,q.n)}</h3><p>${O.tl(q.fiyat)}</p></div><button data-e="ilanCek" data-n="${q.id}">Kaldır</button></div>`).join(''):'')
+ +'<h3>Komşuna sat</h3><p class="sol">Satmak istediğin malı seç, fiyatını sen koy. Alan çıkınca para kasana girer.</p><div class="tus">'+(Object.keys(s.inv).filter(k=>s.inv[k]>=1).map(k=>`<button data-e="ilanAc" data-n="${k}">${MAL[k].ad}</button>`).join('')||'<p>Ambarında satacak mal yok.</p>')+'</div>'};
+const imeceSat=s=>{const b=OR.koy.imece.find(m=>m.kim==OR.kim.id);return isSat('<span class="senk">🏘️</span>','Komşularını imeceye çağır',b?(b.gelen.length?b.gelen.length+' komşun geldi, ':'Çağrın bütün köye duyuruldu, ')+(3-b.gelen.length)+' kişilik yer var.':'Gelen her oyuncu işlerini 4 gün 2,5 kat hızlandırır. En çok 3 komşu gelir.',`<button data-e="imeceK" ${b||s.para<2000?'disabled':''}>${b?'Komşular bekleniyor':'Çağır, 2.000 ₺'}</button>`)};
+const imeceler=()=>OR.koy.imece.filter(m=>m.kim!=OR.kim.id&&!m.gelen.includes(OR.kim.id)),bekleyen=()=>OR.yon()?OR.herkes().filter(o=>o.b):[];
+const haberVer=(()=>{const g=new Set(),bir=k=>!g.has(k)&&g.add(k);let ilk=1;return()=>{const m=mod=='oyun';if(!m){ilk=1;return}for(const q of imeceler())if(bir('m'+q.id))tost(kisiAd(q.kim)+' imeceye çağırıyor. Köy, Komşular bölümünden gidebilirsin.','iyi');for(const o of bekleyen())if(bir('b'+o.id))tost(o.ad+' köye girmek istiyor. Köyü yönet ekranından onayla.','iyi');for(const q of OR.koy.ilan)if(q.kim!=OR.kim.id&&bir('i'+q.id)&&!ilk)tost(kisiAd(q.kim)+' satışa '+malAd(q.mal,q.n)+' koydu.','iyi');ilk=0}})();
+let gidiyor=false;const ortakIs=async(f,m)=>{if(gidiyor)return;gidiyor=true;try{await f();if(m)tost(m,'iyi');SES.cal('para')}catch(e){tost(OR.hataM(e),'kotu')}finally{gidiyor=false}if(O.S&&pan){ciz(2);ustYaz()}};
+const emin=(k,f)=>{if(alt.emin2==k){alt.emin2=0;return f()}alt.emin2=k;setTimeout(()=>{if(alt.emin2==k){alt.emin2=0;ciz()}},4000)};
+const oyuncular=()=>{"""),
+("return'<h3>Köydeki oyuncular</h3><div>'+","return(OR.yon()?`<button class=\"k\" style=\"width:100%;margin-top:8px\" data-e=\"ac\" data-p=\"yonet\">Köyü yönet${bekleyen().length?', '+bekleyen().length+' kişi onay bekliyor':''}</button>`:'')+(imeceler().length?'<h3>İmece çağrıları</h3><div>'+imeceler().map(m=>`<div class=\"sat iki\"><div><h3>${esc(kisiAd(m.kim))}</h3><p>Yardım bekliyor. Gidersen itibarın 5 artar.</p></div><button class=\"k\" data-e=\"yardim\" data-n=\"${m.id}\">Yardıma git</button></div>`).join('')+'</div>':'')+'<h3>Köydeki oyuncular</h3><div>'+"),
+("['kom','Komşular',ver]","['kom','Komşular',ver+(OR?imeceler().length+bekleyen().length:0)]"),
+("<button data-e=\"bastan\">${alt.emin?OR?'Emin misin? Evin ve tarlaların boşalır':'Emin misin? Kayıt silinir':OR?'Köyden ayrıl':'Baştan başla'}</button>","${OR&&OR.yon()?'<button data-e=\"ac\" data-p=\"yonet\">Köyü yönet</button>':`<button data-e=\"bastan\">${alt.emin?OR?'Emin misin? Evin ve tarlaların boşalır':'Emin misin? Kayıt silinir':OR?'Köyden ayrıl':'Baştan başla'}</button>`}"),
+("const P={\n dikim","""const P={
+ ilan(q){return bas(MAL[q.k].ad+' sat',`<p class="sol">Ambarında ${adet(q.k,q.n)} var. Pazarda hepsi yaklaşık ${O.tl(q.f*q.n)} eder.</p>`)+`<label>Ne kadar satacaksın?<input id="imik" type="number" inputmode="numeric" min="1" max="${q.n}" value="${q.n}"></label><label>Toplam kaç lira istiyorsun?<input id="ifiy" type="number" inputmode="numeric" min="1" value="${Math.max(1,Math.round(q.f*q.n))}"></label><button class="a" data-e="ilanKoy">Satışa koy</button><button data-e="ilanGeri">Geri</button>`},
+ yonet(){if(!OR||!OR.yon())return bas('Köy');const k=OR.koy,B=bekleyen(),L=OR.komsu().sort((a,b)=>b.gor-a.gor),sec=(e,v,d,a)=>`<button class="${v==d?'k':''}" data-e="${e}" data-n="${d}" aria-pressed="${v==d}">${a}</button>`;
+  return bas('Köyü yönet','<p class="sol">Bu ekranı yalnız sen görürsün.</p>')+(B.length?'<h3>Girmek isteyenler</h3><div>'+B.map(o=>`<div class="sat iki"><div><h3>${esc(o.ad)}</h3><p>${Object.values(k.tar).filter(i=>i==o.id).length} tarla seçti</p></div><div class="tus"><button class="k" data-e="yOnay" data-n="${o.id}">Onayla</button><button data-e="yCikar" data-n="${o.id}">${alt.emin2=='c'+o.id?'Emin misin?':'Reddet'}</button></div></div>`).join('')+'</div>':'')
+  +'<h3>Oyuncular</h3><div>'+(L.length?L.map(o=>`<div class="sat iki"><div><h3>${esc(o.ad)}</h3><p>${OR.ne(o)}, ${Object.values(k.tar).filter(i=>i==o.id).length} tarla</p></div><div class="tus"><button data-e="egit" data-n="${o.ev}">Evi</button><button data-e="yCikar" data-n="${o.id}">${alt.emin2=='c'+o.id?'Emin misin? Çiftliği silinir':'Çıkar'}</button></div></div>`).join(''):'<p class="sol">Senden başka oyuncu yok.</p>')+'</div>'
+  +`<h3>Yeni gelenler</h3><div class="tus">${sec('yGiris',k.giris,'acik','Herkes girsin')}${sec('yGiris',k.giris,'onay','Ben onaylayayım')}${sec('yGiris',k.giris,'kapali','Kimse girmesin')}</div>`
+  +`<h3>Davet bağlantısı</h3><p class="sol">Yenilersen eski bağlantıyla kimse giremez. Köydeki oyuncular yerinde kalır.</p><div class="tus"><button data-e="davet">Bağlantıyı gönder</button><button data-e="yDavet">${alt.emin2=='davet'?'Emin misin?':'Bağlantıyı yenile'}</button></div>`
+  +`<h3>Köyün hızı</h3><p class="sol">Bir köy günü kaç dakika sürsün? Herkes için değişir, takvim kaldığı yerden sürer.</p><div class="tus">${[60,120,180,300,600].map(n=>sec('yHiz',k.gunSn,n,n/60+' dk')).join('')}</div>`
+  +`<h3>Mevkiler</h3><p class="sol">Yeni mevki için haritada boş bir yere dokun. Bina adı için binaya dokun. Yazdıklarını bütün köy görür.</p><div>${O.S.mevki.map((m,i)=>`<div class="sat iki"><h3>${esc(m.ad)}</h3><div class="tus"><button data-e="mevGit" data-n="${i}">Git</button><button data-e="mevSil" data-n="${i}">Sil</button></div></div>`).join('')}</div>`},
+ dikim"""),
+("const E={kapat:()=>","""const E={ilanAc:d=>ac({t:'ilan',k:d.n,n:Math.floor(O.S.inv[d.n]||0),f:O.fiyat(d.n)}),ilanGeri:()=>{alt.ambar='kom';ac({t:'ambar'})},ilanKoy:()=>{const n=+$('#imik').value,f=+$('#ifiy').value,k=pan.k;if(!Number.isInteger(n)||n<1||!Number.isInteger(f)||f<1)return tost('Miktarı ve fiyatı tam sayı olarak yaz.','kotu');if(n>Math.floor(O.S.inv[k]||0))return tost('Ambarında o kadar yok.','kotu');ortakIs(async()=>{await OR.is('sat',{mal:k,n,fiyat:f});E.ilanGeri()})},
+ ilanAl:d=>{const q=OR.koy.ilan.find(q=>q.id==d.n);if(!q)return;if(O.S.para<q.fiyat)return tost('Paran yetmiyor.','kotu');ortakIs(()=>OR.is('satinal',{ilan:q.id}))},ilanCek:d=>ortakIs(()=>OR.is('ilancek',{ilan:+d.n})),
+ imeceK:()=>{if(O.S.para<2000)return tost('Yemek için 2.000 ₺ gerekiyor.','kotu');ortakIs(()=>OR.is('imece'))},yardim:d=>ortakIs(()=>OR.is('yardim',{imece:+d.n})),
+ yOnay:d=>ortakIs(()=>OR.yonet('onay',{kim:+d.n}),'Köye alındı.'),yCikar:d=>emin('c'+d.n,()=>ortakIs(()=>OR.yonet('cikar',{kim:+d.n}),'Evi ve tarlaları boşaldı.')),yGiris:d=>ortakIs(()=>OR.yonet('giris',{deger:d.n})),yDavet:()=>emin('davet',()=>ortakIs(()=>OR.yonet('davet'),'Bağlantı yenilendi.')),yHiz:d=>ortakIs(()=>OR.yonet('hiz',{deger:+d.n})),mevGit:d=>{const m=O.S.mevki[d.n];git(m.x,m.z,300)},kapat:()=>"""),
+("(e.target.id=='mad'?'mevki':'ad')","(e.target.id=='mad'?'mevki':e.target.id=='yad'?'ad':'ilanKoy')"),
+("OR.katil(ad,adayEv,adaylar).then(()=>{","OR.katil(ad,adayEv,adaylar).then(r=>{if(r.bekliyor){S.adaylar=null;adayEv=null;giris();tost('Evin ayrıldı. Köyün yöneticisi onaylayınca girebilirsin.','iyi');return}"),
+("const r=await f();if(r.s&&","const r=await f();if(r.bekliyor)throw{neden:'onay_bekliyor'};if(r.s&&"),
+("OR.dur=false;const g=Math.floor(OR.ilerle());","OR.dur=false;const g=Math.floor(OR.ilerle());OR.isle();"),
+("O.S=null;tost(OR.hataM(e),'kotu');if(e.neden=='giris_yok'&&OR.kim)","O.S=null;const yokM=e.neden=='giris_yok'&&OR.kim;tost(yokM?'Köydeki yerin kaldırılmış. İstersen yeniden yerleşebilirsin.':OR.hataM(e),'kotu');if(yokM)"),
+("n=OR.koy?OR.koy.oyn:[];","n=OR.koy?OR.koy.oyn.filter(o=>!o.b):[],gr=OR.koy&&(v?OR.koy.kisi[v.id]?.b?' İsteğin köyün yöneticisinde. Onaylayınca Köye gir düğmesiyle başlarsın.':'':{onay:' Yeni gelenleri köyün yöneticisi onaylıyor.',kapali:' Köy şu an yeni oyuncu almıyor.'}[OR.koy.giris]||'');"),
+("'Köyde henüz kimse yok, ilk evi sen seç.';return}","'Köyde henüz kimse yok, ilk evi sen seç.';if(gr)k.textContent+=gr;return}"),
+("OR.degisti=()=>{kir2=true;","OR.uyar=m=>tost(m,'kotu');OR.degisti=()=>{kir2=true;haberVer();"),
+("Başka bir cihazdan köyden ayrılmışsın.","Köyden ayrılmışsın ya da köyün yöneticisi seni çıkarmış."),
+])

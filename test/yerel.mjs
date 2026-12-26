@@ -2,7 +2,7 @@
 import http from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path';
 import { PGlite } from '@electric-sql/pglite'; import { Depo } from '../lib/depo.mjs'; import { istek } from '../lib/istek.mjs';
 const pg = new PGlite(), kok = new URL('../public/', import.meta.url).pathname;
-const d = Depo(async (m, v) => (await pg.query(m, v)).rows, { kod: 'deneme-koyu', gunSn: +process.argv[3] || 180 }), I = istek(() => d);
+const d = Depo(async (m, v) => (await pg.query(m, v)).rows, { kod: 'deneme-koyu', gunSn: +process.argv[3] || 180, yonetici: 1 }), I = istek(() => d);
 // Vercel'in önbelleği gibi: 10 saniye taze, sonraki 20 saniyede bir kez daha eskisi döner
 const onb = new Map();
 const onbellek = async url => { const o = onb.get(url), yas = o ? Date.now() - o.t : 1e9, al = async () => { const y = await I.GET(new Request('http://x' + url)), v = { t: Date.now(), d: y.status, b: Object.fromEntries(y.headers), m: await y.text() }; if (y.status === 200) onb.set(url, v); return v; }; if (yas < 10000) return o; if (yas < 30000) { al(); return o; } return al(); };

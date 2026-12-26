@@ -161,7 +161,7 @@ function Oyun(K){ // K: koy.json
  O.tarlaSat=i=>{const t=O.S.tar[i];if(t.icar)return'İcarlı tarla satılmaz.';if(t.miras)return'Baba yadigârı tarla satılmaz.';if(t.st=='ekili')return'Üzerinde ürün var.';if(t.st=='bahce')return'Üzerinde ağaçlar var. Önce sökmen gerekir.';if(O.S.isler.some(j=>j.f==i))return'Tarlada iş var.';if(O.benim().length<2)return'Son tarlanı satamazsın.';O.para(Math.round(O.tarlaFiyat(i)*.85));delete O.S.tar[i];O.degisti();return''};
  // tarla adı: oyuncunun verdiği ad, yoksa yakındaki mevki, yoksa köye göre yönü. Aynı addan birkaç tane varsa numara alır
  const YON=['Doğu','Güneydoğu','Güney','Güneybatı','Batı','Kuzeybatı','Kuzey','Kuzeydoğu'],kokAd=i=>{const m=mer[i];let b=null,u=350;for(const q of O.S?O.S.mevki:[]){const d=Math.hypot(q.x-m[0],q.z-m[1]);if(d<u){u=d;b=q.ad}}return b||YON[(Math.round(Math.atan2(m[1]+120,m[0]-150)/(Math.PI/4))+8)%8]};
- O.ad=i=>{const S=O.S;if(S&&S.ad2[i])return S.ad2[i];const k=kokAd(i);if(!S||S.tar[i]?.o!='ben')return k+' tarlası';const n=O.benim().filter(j=>j<i&&!S.ad2[j]&&kokAd(j)==k).length;return k+' tarlası'+(n?' '+(n+1):'')};
+ O.ad=i=>{const S=O.S,sh=S&&S.tar[i];if(sh&&sh.o[0]=='p'&&sh.ad)return sh.ad;if(S&&S.ad2[i])return S.ad2[i];const k=kokAd(i);if(!S||S.tar[i]?.o!='ben')return k+' tarlası';const n=O.benim().filter(j=>j<i&&!S.ad2[j]&&kokAd(j)==k).length;return k+' tarlası'+(n?' '+(n+1):'')};
  // yem: günlük ihtiyaç ve ambardakinin kaç gün yeteceği
  O.yem=()=>{const S=O.S,ay=O.ay(),ot=S.mera&&ay>=3&&ay<=9&&!S.kar;let g=0;const y=new Set();for(const h in HAYVAN){const H=HAYVAN[h],d=S.hay[h],n=d.n+d.yav.reduce((a,y)=>a+y.n*.5,0);if(!n||!H.yem)continue;g+=H.yem*n*(ot&&H.mera?.25:1);H.yer.forEach(k=>y.add(k))}let v=0;y.forEach(k=>v+=S.inv[k]||0);return{gunluk:g,gun:g?v/g:999}};
  // --- komşuluk
@@ -227,6 +227,6 @@ function Oyun(K){ // K: koy.json
  sec('Çakıralan Okulu','okul',278,-271,600);sec('Köy camisi','cami',179,-62,300);
  // köylünün kendi yazdığı adlar: bunlar ev değildir, ev olarak seçilemez, komşu yerleşmez
  for(const [i,ad,tur]of[[46,'Samanlık','samanlik'],[80,'Eski okul','eski'],[85,'Ormancı lojmanı','lojman'],[91,'Jandarma','jandarma'],[96,'Su deposu','sudepo'],[98,'Lojman','lojman'],[101,'Eski sağlık ocağı','eski'],[103,'Lojman','lojman'],[104,'Sağlık ocağı','saglik'],[121,'Cami lojmanı','lojman'],[140,"Kur'an kursu",'kurs'],[285,'Yurt','yurt']])O.ozel[i]={ad,tur};
- O.evDegil=i=>!!(O.ozel[i]||K.b[i][6]=='ahir'||O.S&&O.S.degil&&O.S.degil[i]);
+ O.evDegil=i=>!!(O.ozel[i]||K.b[i][6]=='ahir'||(O.S?O.S.degil:O.ortak?.koy?.harita.degil)?.[i]);
  return O}
 if(typeof module!='undefined')module.exports=Oyun;
