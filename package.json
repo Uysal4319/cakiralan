@@ -1,0 +1,8 @@
+{
+  "name": "cakiralan-koyu",
+  "private": true,
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test test/depo.test.mjs", "yerel": "node test/yerel.mjs" },
+  "dependencies": { "@neondatabase/serverless": "1.2.2" },
+  "devDependencies": { "@electric-sql/pglite": "0.6.4" }
+}
