@@ -12,7 +12,7 @@ ok(/henüz kimse yok/.test(await a.textContent('#koyde')),'boş köy yazısı');
 await yer(a,'Ertu <b>',141);await a.click('[data-a=basla]');await a.waitForFunction(()=>__o.mod=='oyun'&&__o.OR.kim.rev>0);ok(1,'birinci oyuncu yerleşti');await cek(a,'a1');
 const L=await a.evaluate(()=>__o.O.benim());const ev2=await a.evaluate(()=>{const{O}=__o,K=O.S.kom;return K[0].ev});
 // ikinci oyuncu, köyün eski halini görürken aynı evi ve tarlayı ister
-await z.evaluate(()=>{});await yer(z,'Komşu',141,[L[0]]);await z.click('[data-a=basla]');await z.waitForFunction(()=>__o.OR.evSahip(141));
+await z.evaluate(()=>{});await yer(z,'Komşu',141,[L[0]]);await z.click('[data-a=basla]');await z.waitForFunction(()=>__o.OR.evSahip(141)&&__o.mod=='ev');
 ok(await z.evaluate(()=>__o.mod=='ev'&&/başkası aldı/.test(document.querySelector('#tost').textContent)),'dolu ev reddedildi, seçime dönüldü');await cek(z,'z-dolu');
 await z.evaluate(([l])=>{__o.S.tik({t:'ev',i:141})},[L]);ok(await z.evaluate(()=>/adlı oyuncunun/.test(document.querySelector('#tost').textContent)),'dolu eve dokununca sahibi yazar');
 await z.evaluate(([ev,l])=>{const{S}=__o;S.tik({t:'ev',i:ev});document.querySelector('[data-a=evim]').click();S.tik({t:'tarla',i:l});},[ev2,L[0]]);ok(await z.evaluate(()=>!document.querySelectorAll('.say i.v').length),'dolu tarla seçilemez');
