@@ -83,6 +83,10 @@ test('alışveriş iki tarafa bir kez işlenir', async () => {
   for (const x of [{ mal: 'altin', n: 1, fiyat: 1 }, { mal: 'un', n: 0, fiyat: 1 }, { mal: 'un', n: -5, fiyat: 1 }, { mal: 'un', n: 1.5, fiyat: 1 }, { mal: 'un', n: 1, fiyat: -1 }]) await hata(b.y('sat', x), 400, 'ilan_olmaz');
   for (let i = 0; i < 6; i++) await b.y('sat', { mal: 'un', n: 1, fiyat: 1 }); await hata(b.y('sat', { mal: 'un', n: 1, fiyat: 1 }), 409, 'cok_ilan');
 });
+test('oyuncu köydeki adını değiştirir', async () => {
+  const d = kur(1), a = await gir(d, 'Ali', 141, [1]), b = await gir(d, 'Can', EV2, [2]); const r = await a.y('ad', { ad: '  Seferoğulları ' }); assert.equal(r.ad, 'Seferoğulları'); assert.deepEqual(r.koy.oyn.map(o => o.ad), ['Seferoğulları', 'Can']);
+  await hata(a.y('ad', { ad: ' ' }), 400, 'ad_bos'); await hata(d.yap({ is: 'ad', id: b.id, ad: 'x' }), 401, 'giris_yok');
+});
 test('imece', async () => {
   const d = kur(1), P = []; for (const [i, e] of [141, EV2, EV3, EV4, EV5].entries()) P.push(await gir(d, 'P' + i, e, [i + 1]));
   const r = await P[0].y('imece'); assert.equal(r.gelen[0].para, -2000); await hata(P[0].y('imece'), 409, 'imece_erken'); const m = r.koy.imece[0].id;

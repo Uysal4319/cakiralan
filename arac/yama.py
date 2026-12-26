@@ -195,6 +195,16 @@ const oyuncular=()=>{"""),
 
 # bir karedeki hata oyunu dondurmasın: döngü sürer, hata bir kez yazılır
 yama('arayuz.js',[("son=t;adim(dt);S.ciz(dt);etYer();paraYaz(dt);sesAdim(dt);requestAnimationFrame(kare)}","son=t;requestAnimationFrame(kare);for(const f of[adim,S.ciz,etYer,paraYaz,sesAdim])try{f(dt)}catch(e){if(!kare.h?.has(e.message)){(kare.h=kare.h||new Set()).add(e.message);console.error('kare',e);if(window.HATA_AT)setTimeout(()=>{throw e})}}}")])
+# davet düğmesi Komşular bölümünün en altında, köydeki ad oyunun içinden değişir
+yama('arayuz.js',[
+("</div><button class=\"a\" data-e=\"davet\">Köye davet et</button><h3>Köylüler</h3>'","</div><h3>Köylüler</h3>'"),
+(">Ziyaret et</button>`}</div>`).join('')+'</div>'}",">Ziyaret et</button>`}</div>`).join('')+'</div>'+(OR?'<button class=\"a\" data-e=\"davet\">Köye davet et</button>':'')}"),
+("esc(s.evAd[i]||s.ad+' evi')","esc(!OR&&s.evAd[i]||s.ad+' evi')"),
+("Hayvanlara bak</button></div>`+adDuz('e',i);","Hayvanlara bak</button></div>`+(OR?`<h3>Köydeki adın</h3><p class=\"sol\">Evin haritada bu adla görünür, bütün köy görür.</p><div class=\"tus\"><input id=\"koyad\" maxlength=\"24\" style=\"flex:1 1 150px\" autocomplete=\"off\" aria-label=\"Köydeki adın\" value=\"${esc(s.ad)}\"><button data-e=\"adYaz\">Kaydet</button></div>`:adDuz('e',i));"),
+("const E={cikisYap:","const E={adYaz:()=>{const v=$('#koyad').value.trim();if(!v)return tost('Bir ad yaz.','kotu');ortakIs(async()=>{await OR.adYaz(v);etYaz()},'Adın değişti: '+v)},cikisYap:"),
+("e.target.id=='yad'?'ad':","e.target.id=='yad'?'ad':e.target.id=='koyad'?'adYaz':"),
+("if(r.s&&r.s.v==3)O.yukle(r.s);","if(r.s&&r.s.v==3){r.s.ad=r.ad||r.s.ad;O.yukle(r.s)}"),
+])
 # sayfadaki kalıcı adlar ekran şablonlarındakilerle çakışmasın
 import glob
 sabit=re.findall(r'\bid="([^"$]+)"',open(D+'index.html',encoding='utf8').read());hepsi=sabit+[i for f in glob.glob(D+'*.js') if 'three' not in f for i in set(re.findall(r'\bid=\\?"([^"$\\]+)"',open(f,encoding='utf8').read()))]
