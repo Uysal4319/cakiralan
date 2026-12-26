@@ -5,5 +5,5 @@
   "outputDirectory": "public",
   "functions": { "api/koy.mjs": { "includeFiles": "lib/**" } },
   "regions": ["fra1"],
-  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "same-origin" }] }]
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }] }]
 }
