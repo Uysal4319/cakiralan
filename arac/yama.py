@@ -205,6 +205,17 @@ yama('arayuz.js',[
 ("e.target.id=='yad'?'ad':","e.target.id=='yad'?'ad':e.target.id=='koyad'?'adYaz':"),
 ("if(r.s&&r.s.v==3)O.yukle(r.s);","if(r.s&&r.s.v==3){r.s.ad=r.ad||r.s.ad;O.yukle(r.s)}"),
 ])
+# atölye: süren iş kendi satırında, her satırda hep aynı yükseklikte bir durum yazısı var, düğmeler yerinden oynamaz. Tıklayınca balon çıkıp kaybolur
+g=open(D+'arayuz.js',encoding='utf8').read();i=g.index("(s.imalat.length?'<p class=\"not\">'+s.imalat.map(");j=g.index("+'</p>':'')+",i)+len("+'</p>':'')+");g=g[:i]+g[j:]
+open(D+'arayuz.js','w',encoding='utf8').write(g)
+yama('arayuz.js',[
+("değirmen '+T.ucret+' ₺':''}</p></div>","değirmen '+T.ucret+' ₺':''}</p>${imalatYaz(s,r)}</div>"),
+("<button class=\"${en?'k':''}\" data-e=\"uret\"","<button class=\"ur${en?' k':''}\" data-e=\"uret\""),
+("const isDur=j=>","const imalatYaz=(s,r)=>{const L=s.imalat.filter(m=>m.r==r),T=TARIF[r],k=Object.keys(T.c)[0],b=L.length&&Math.max(...L.map(m=>m.bit))-s.gun;return`<p class=\"ims${b?' iyi':''}\">${b?adet(k,T.c[k]*L.reduce((a,m)=>a+m.n,0))+', '+(OR?OR.sure(b-s.t):b+' gün')+' kaldı':'Ambarında '+adet(k,s.inv[k]||0)+' var'}</p>`};\n// düğmenin üstünde yükselip kaybolan yazı\nconst balonAt=(q,m)=>{const r=q&&q.getBoundingClientRect();if(!r)return;const d=document.createElement('div');d.className='bln';d.textContent=m;$('#oyun').append(d);d.style.left=Math.max(8,Math.min(innerWidth-d.offsetWidth-8,r.left+r.width/2-d.offsetWidth/2))+'px';d.style.top=r.top-8+'px';const L=document.querySelectorAll('.bln');if(L.length>3)L[0].remove();setTimeout(()=>d.remove(),1400)};\nconst isDur=j=>"),
+("uret:d=>dene(O.uret(d.n,+d.m))","uret:d=>{if(!dene(O.uret(d.n,+d.m)))return;SES.cal('pop');const T=TARIF[d.n],k=Object.keys(T.c)[0];balonAt($('#pic [data-e=uret][data-n='+d.n+']'),'+'+adet(k,T.c[k]*d.m)+' '+MAL[k].ad.toLocaleLowerCase('tr'))}"),
+])
+h=open(D+'index.html',encoding='utf8').read();a="#koyde{margin-bottom:10px}";assert h.count(a)==1
+open(D+'index.html','w',encoding='utf8').write(h.replace(a,a+".sat .ims{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sat .ims.iyi{color:var(--yes);font-weight:500}.ur{min-width:96px}.bln{position:absolute;z-index:7;pointer-events:none;white-space:nowrap;background:var(--ink);color:#fff;border-radius:16px;padding:6px 13px;font:700 16px/1.2 \"Baloo 2\",sans-serif;box-shadow:0 3px 12px #2c1d1455;animation:bln 1.4s forwards ease-out}@keyframes bln{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:translateY(-14px)}65%{opacity:1}to{opacity:0;transform:translateY(-58px)}}"))
 # sayfadaki kalıcı adlar ekran şablonlarındakilerle çakışmasın
 import glob
 sabit=re.findall(r'\bid="([^"$]+)"',open(D+'index.html',encoding='utf8').read());hepsi=sabit+[i for f in glob.glob(D+'*.js') if 'three' not in f for i in set(re.findall(r'\bid=\\?"([^"$\\]+)"',open(f,encoding='utf8').read()))]
