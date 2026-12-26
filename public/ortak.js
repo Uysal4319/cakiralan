@@ -14,6 +14,7 @@ const OrtakKoy=(K,O)=>{
  // --- köyün hali
  const al=(k,taze)=>{if(OR.koy&&k.simdi<OR.koy.simdi)return;if(taze||!OR.koy)fark=k.simdi-Date.now();k.kisi={};for(const o of k.oyn)k.kisi[o.id]=o;OR.koy=k;son=Date.now();OR.kur();OR.degisti()};
  OR.oku=async()=>al(await cagir('/api/koy?koy='+encodeURIComponent(kod)));
+ OR.tazele=()=>yap('bak').catch(()=>{});
  OR.simdi=()=>Date.now()+fark;OR.gun=()=>OR.koy.gun0+Math.max(0,OR.simdi()-OR.koy.t0)/1000/OR.koy.gunSn;
  OR.komsu=()=>OR.koy?OR.koy.oyn.filter(o=>o.id!=OR.kim?.id):[];OR.evSahip=i=>OR.komsu().find(o=>o.ev==i);
  OR.tarSahip=i=>{const id=OR.koy&&OR.koy.tar[i];return id&&id!=OR.kim?.id?OR.koy.kisi[id]:null};

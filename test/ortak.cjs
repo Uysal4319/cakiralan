@@ -19,12 +19,12 @@ await z.evaluate(([ev,l])=>{const{S}=__o;S.tik({t:'ev',i:ev});document.querySele
 await z.click('[data-a=oner]');await cek(z,'z-sec');await z.click('[data-a=basla]');await z.waitForFunction(()=>__o.mod=='oyun'&&__o.OR.kim.rev>0);
 const L2=await z.evaluate(()=>__o.O.benim());ok(L2.length&&!L2.some(i=>L.includes(i)),'öneri başkasının tarlasını vermez');
 ok(await z.evaluate(()=>__o.O.S.kom[0].ev!=__o.O.S.ev),'köylü, evini seçen oyuncuya yer açar');
-await a.evaluate(()=>__o.OR.oku());ok(await a.evaluate(l=>__o.OR.komsu().length==1&&l.every(i=>__o.O.S.tar[i].o[0]=='p'),L2),'birinci, ikinciyi ve tarlalarını görür');
+await a.evaluate(()=>__o.OR.tazele());ok(await a.evaluate(l=>__o.OR.komsu().length==1&&l.every(i=>__o.O.S.tar[i].o[0]=='p'),L2),'birinci, ikinciyi ve tarlalarını görür');
 // ikinci ekiyor, birinci görüyor
 await z.evaluate(i=>{const{O}=__o;Object.assign(O.S.tar[i],{st:'surulu'});O.isVer(i,'ek',{c:'nohut'});O.S.isler[0].p=.999;const w=O.S.isci[0];let n=0;while(O.S.isler.length&&n++<400)O.ilerle(.05)},L2[0]);
 ok(await z.evaluate(i=>__o.O.S.tar[i].st=='ekili'&&__o.OR.kir,L2[0]),'ekim bitti, kayıt bekliyor');const n0=await (await fetch('http://localhost:'+PORT+'/sayac')).json();
 await z.evaluate(()=>{for(let i=0;i<50;i++)__o.OR.tik()});const n1=await (await fetch('http://localhost:'+PORT+'/sayac')).json();ok(n1.POST+n1.GET-n0.POST-n0.GET<=1,'arka arkaya işler tek istekte: '+(n1.POST-n0.POST));
-await kaydet(z);await a.evaluate(()=>__o.OR.oku());ok(await a.evaluate(i=>__o.O.S.tar[i].st=='ekili'&&__o.O.S.tar[i].c=='nohut',L2[0]),'birinci, ikincinin ektiği nohudu görür');
+await kaydet(z);await a.evaluate(()=>__o.OR.tazele());ok(await a.evaluate(i=>__o.O.S.tar[i].st=='ekili'&&__o.O.S.tar[i].c=='nohut',L2[0]),'birinci, ikincinin ektiği nohudu görür');
 await a.evaluate(i=>{__o.ac({t:'tarla',i})},L2[0]);ok(/Komşu adlı oyuncunun/.test(await a.textContent('#pic')),'tarla ekranında sahibi yazar');await a.evaluate(i=>{const{O,S}=__o;S.uc({x:O.mer[i][0],z:O.mer[i][1]+40,u:240,e:.9})},L2[0]);await cek(a,'a-komsu-tarla');
 await a.evaluate(i=>__o.ac({t:'ev',i}),ev2);await cek(a,'a-komsu-ev');await a.evaluate(()=>__o.ac({t:'koy',s:'kom'}));await cek(a,'a-koy');await a.evaluate(()=>__o.ac({t:'koy',s:'def'}));await cek(a,'a-defter');
 ok(await a.evaluate(i=>/elinde/.test(__o.O.tarlaAl(i)),L2[0]),'başka oyuncunun tarlası satın alınamaz');
@@ -39,6 +39,6 @@ const a2=await ac(c1);await a2.click('#devam');await a2.waitForFunction(()=>__o.
 const kod=await a2.evaluate(()=>__o.OR.kendiKod());const c3=await yeni(),d=await ac(c3);await d.click('#tasi summary');await d.fill('#tkod','9-yanlisyanlis22');await d.click('#tgir');await d.waitForTimeout(400);ok(await d.evaluate(()=>__o.mod=='gir'&&/tutmadı/.test(document.querySelector('#tost').textContent)),'yanlış kod reddedilir');
 await d.fill('#tkod',kod);await d.click('#tgir');await d.waitForFunction(()=>__o.mod=='oyun');ok(await d.evaluate(()=>__o.O.S.para==77777&&__o.O.S.ev==141),'kodla başka cihazda açılır');await kaydet(d);await kaydet(a2);ok(await a2.evaluate(()=>!document.querySelector('#olay').hidden&&/Başka cihazda/.test(document.querySelector('#olay').textContent)),'eski ekran durur');await cek(a2,'a-baska');
 // ayrılma
-await z.evaluate(async()=>{__o.ac({t:'koy',s:'def'});document.querySelector('[data-e=bastan]').click();document.querySelector('[data-e=bastan]').click()});await z.waitForFunction(()=>__o.mod=='gir');await d.evaluate(()=>__o.OR.oku());ok(await d.evaluate(i=>!__o.OR.komsu().length&&!(__o.O.S.tar[i]?.o||'').startsWith('p'),L2[0]),'ayrılanın evi ve tarlaları boşalır');
+await z.evaluate(async()=>{__o.ac({t:'koy',s:'def'});document.querySelector('[data-e=bastan]').click();document.querySelector('[data-e=bastan]').click()});await z.waitForFunction(()=>__o.mod=='gir');await d.evaluate(()=>__o.OR.tazele());ok(await d.evaluate(i=>!__o.OR.komsu().length&&!(__o.O.S.tar[i]?.o||'').startsWith('p'),L2[0]),'ayrılanın evi ve tarlaları boşalır');
 const y=await ac(await yeni(),'http://localhost:'+PORT+'/?koy=yok-boyle');ok(/bulunamadı/.test(await y.textContent('#koyde')),'yanlış davet');
 await b.close();console.log(bad?bad+' sorun':'hepsi geçti');process.exit(bad?1:0)})().catch(e=>{console.error(e.message.slice(0,800));process.exit(1)});

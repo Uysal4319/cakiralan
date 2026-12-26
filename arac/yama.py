@@ -28,12 +28,15 @@ yama('oyun.js',[
 ("gun();if(S.olay)break}}}","gun();if(S.olay&&!O.yok)break}}}"),
 ])
 s=open(D+'oyun.js',encoding='utf8').read().replace("if(S.imece>0)S.imece+=0;","");open(D+'oyun.js','w',encoding='utf8').write(s)
+OR_ONER=[
+(" if(a=='oner'){adaylar.length=0;", " if(a=='oner'&&OR&&!e.taze){const d=e.target.closest('button');if(d.disabled)return;d.disabled=true;return OR.tazele().then(()=>mod=='tarla'&&$('#adim').onclick({target:e.target,taze:1}))}\n if(a=='oner'){adaylar.length=0;"),
+("if(a=='evim'){mod='tarla';", "if(a=='evim'){if(OR)OR.tazele();mod='tarla';")]
 yama('sahne.js',[("const t=s&&s.tar[i],ad=S.adaylar","const t=s?s.tar[i]:O.ortak&&O.ortak.dolu&&O.ortak.dolu[i],ad=S.adaylar")])
 yama('index.html',[('<script src="arayuz.js">','<script src="ortak.js"></script><script src="arayuz.js">'),
 ('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"'),
 ('<label>Köyde sana','<p id="koyde" hidden></p><label>Köyde sana'),
 ('hidden>Devam et</button></div>','hidden>Devam et</button></div><details id="tasi" hidden><summary>Başka cihazda oynuyordum</summary><div class="tus"><input id="tkod" autocomplete="off" autocapitalize="off" aria-label="Giriş kodu" placeholder="Giriş kodun" style="flex:1 1 160px;width:auto"><button type="button" id="tgir">Gir</button></div></details>')])
-yama('arayuz.js',[
+yama('arayuz.js',OR_ONER+[
 ("// --- kayıt: tarayıcı + hesap (varsa)\n","// --- kayıt: ortak köyde sunucuya toplu gider (ortak.js), tek kişilikte tarayıcı + hesap (varsa)\nconst OR=O.ortak=OrtakKoy(K,O);\n"),
 ("const kaydet=(b)=>{if(!O.S)return;","const kaydet=(b)=>{if(!O.S)return;if(OR){OR.sakla();return}"),
 ("let kay=tamam(yerel());","let kay=OR?null:tamam(yerel());"),
@@ -69,7 +72,7 @@ yama('arayuz.js',[
 ("if(!O.S.tempo){","if(OR&&!O.S.tempo){O.S.tempo=1;setTimeout(()=>mod=='oyun'&&!S.el&&!S.olta&&kutla('Ortak köydesin','Bir köy günü '+OR.sure(1)+' sürer, sen çıkınca da akar. Yokken ekinin büyür, zarar görmez.','#2f8f74',9000),900)}else if(!O.S.tempo){"),
 ("const devamGoster=()=>{","const devamGoster=()=>{if(OR){const v=OR.kim,n=OR.koy?OR.koy.oyn:[];$('#devam').hidden=!v;$('#tasi').hidden=!!v;$('#yeni').hidden=!!v;$('#isim').parentNode.hidden=!!v;$('#yeni').textContent='Köye yerleş';if(v)$('#devam').textContent='Köye gir'+(v.ad?': '+v.ad:'');const k=$('#koyde');k.hidden=false;k.textContent=!OR.koy?koyM:n.length?'Köyde '+n.length+' oyuncu var: '+n.slice(0,6).map(o=>o.ad).join(', ')+(n.length>6?' ve diğerleri':'')+'.':'Köyde henüz kimse yok, ilk evi sen seç.';return}"),
 ("const giris=()=>{","let koyM='Köye bağlanılıyor.';const giris=()=>{"),
-("e.preventDefault();ad=$('#isim')","e.preventDefault();if(OR&&!OR.koy)return koyOku();if(OR&&OR.kim)return $('#devam').click();ad=$('#isim')"),
+("e.preventDefault();ad=$('#isim')","e.preventDefault();if(OR&&!OR.koy)return koyOku();if(OR&&OR.kim)return $('#devam').click();if(OR)OR.tazele();ad=$('#isim')"),
 ("$('#devam').onclick=()=>{O.yukle(kay);oyna()};","""$('#devam').onclick=()=>{if(OR)return koyeGir(()=>OR.giris());O.yukle(kay);oyna()};
 let giriyor=false;const koyeGir=async f=>{if(giriyor)return;giriyor=true;$('#devam').disabled=true;try{const r=await f();if(r.s&&r.s.v==3)O.yukle(r.s);else{O.yeni(r.ad,r.ev,r.tar);OR.kir=true}OR.kur();OR.dur=false;const g=Math.floor(OR.ilerle());oyna();if(g>1)tost('Sen yokken köyde '+g+' gün geçti. Ekinin seni bekledi.','iyi')}catch(e){if(!e.neden)console.error(e);O.S=null;tost(OR.hataM(e),'kotu');if(e.neden=='giris_yok'&&OR.kim){OR.unut();devamGoster()}}giriyor=false;$('#devam').disabled=false};
 const koyOku=()=>OR.oku().then(()=>{devamGoster()},e=>{koyM=OR.hataM(e);devamGoster()});
