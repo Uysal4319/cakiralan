@@ -8,5 +8,5 @@
 - Mevki ve bina adları `koy.harita` içindedir, yalnız yönetici yazar. Tarla adlarını oyuncu kendi kaydına yazar, `gorunum` ile herkese gider.
 - Alışveriş ve imece `hareket` tablosundan geçer: para ve mal satırı, oyuncunun kaydı onu işlediğini (`s.hl`) bildirince silinir. Böylece iki kez işlenmez, kaybolmaz.
 - Şema değişince `SEMA` listesine yeniden çalıştırılabilir satır ekle; eksik tablo ya da sütun görülünce ilk istekte uygulanır.
-- Deneme: `npm test`; `node test/yerel.mjs 8130` açıkken `node test/ortak.cjs 8130` ve `node test/zaman.cjs 8130`. `node test/yonet.cjs` ve `node test/giris.cjs` için sunucuyu yeniden başlat, boş köy ister.
+- Deneme: `npm test`; `node test/yerel.mjs 8130` açıkken `node test/ortak.cjs 8130` `node test/zaman.cjs 8130` ve `node test/etkinlik.cjs 8130`. `node test/yonet.cjs` ve `node test/giris.cjs` için sunucuyu yeniden başlat, boş köy ister.
 - Para ve ambar tarayıcıda hesaplanır, sunucu hileyi denetlemez; ev ve tarla sahipliğini sunucu korur.

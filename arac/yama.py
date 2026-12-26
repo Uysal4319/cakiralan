@@ -36,7 +36,7 @@ yama('index.html',[('<script src="arayuz.js">','<script src="ortak.js"></script>
 ('<meta name="viewport"','<meta name="robots" content="noindex"><meta name="viewport"'),
 ('<label>Köyde sana','<p id="koyde" hidden></p><label>Köyde sana'),
 ('hidden>Devam et</button></div>','hidden>Devam et</button><button type="button" id="hcik" hidden>Çıkış yap</button></div>'),
-('<p id="koyde" hidden></p>','''<p id="koyde" hidden></p><div id="hsp" hidden><div class="hsek"><button type="button" data-g="gir">Giriş yap</button><button type="button" data-g="kayit">Kayıt ol</button></div><p id="hmes"></p><div id="hal"><label>Kullanıcı adı<input id="kad" name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Şifre<input id="ksif" name="password" type="password" maxlength="200" autocomplete="current-password"></label><div class="tus"><button class="a" id="hgir">Giriş yap</button><button type="button" id="hsiz" hidden>Şimdilik böyle gir</button></div><div id="ggl"></div></div></div>''')])
+('<p id="koyde" hidden></p>','''<p id="koyde" hidden></p><div id="hsp" hidden><div class="hsek"><button type="button" data-g="gir">Giriş yap</button><button type="button" data-g="kayit">Kayıt ol</button></div><p id="hmes"></p><div id="hform"><label>Kullanıcı adı<input id="kad" name="username" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"></label><label>Şifre<input id="ksif" name="password" type="password" maxlength="200" autocomplete="current-password"></label><div class="tus"><button class="a" id="hgir">Giriş yap</button><button type="button" id="hsiz" hidden>Şimdilik böyle gir</button></div><div id="ggl"></div></div></div>''')])
 yama('arayuz.js',OR_ONER+[
 ("// --- kayıt: tarayıcı + hesap (varsa)\n","// --- kayıt: ortak köyde sunucuya toplu gider (ortak.js), tek kişilikte tarayıcı + hesap (varsa)\nconst OR=O.ortak=OrtakKoy(K,O);\n"),
 ("const kaydet=(b)=>{if(!O.S)return;","const kaydet=(b)=>{if(!O.S)return;if(OR){OR.sakla();return}"),
@@ -160,7 +160,7 @@ const hesapGonder=()=>{const k=$('#kad').value.trim(),p=$('#ksif').value;if(!k||
 const devamGoster=()=>{if(OR){const d=OR.durumu(),v=OR.kim,kapi=d=='kapi',eski=d=='eski',kayit=eski||hesKip=='kayit',n=OR.koy?OR.koy.oyn.filter(o=>!o.b):[],k=$('#koyde');
  $('#hsp').hidden=!kapi&&!eski;$('#yeni').hidden=$('#isim').parentNode.hidden=d!='yer';$('#devam').hidden=d!='koy';$('#hcik').hidden=!OR.hes;$('#hsiz').hidden=!eski;$('.hsek').hidden=eski;$('#yeni').textContent='Köye yerleş';$('#hgir').textContent=kayit?'Kayıt ol':'Giriş yap';
  for(const b of document.querySelectorAll('.hsek button'))b.setAttribute('aria-pressed',b.dataset.g==hesKip);$('#ksif').autocomplete=kayit?'new-password':'current-password';
- const yok=kapi&&kayit&&!OR.koy;$('#hal').hidden=yok;$('#hmes').textContent=eski?'Çiftliğin yerinde duruyor. Bir kullanıcı adı ve şifre belirle, bundan sonra her cihazdan bunlarla girersin.':yok?'Kayıt olmak için köyün davet bağlantısını aç.':kapi&&kayit?'Şifren en az 6 karakter olsun.':'';
+ const yok=kapi&&kayit&&!OR.koy;$('#hform').hidden=yok;$('#hmes').textContent=eski?'Çiftliğin yerinde duruyor. Bir kullanıcı adı ve şifre belirle, bundan sonra her cihazdan bunlarla girersin.':yok?'Kayıt olmak için köyün davet bağlantısını aç.':kapi&&kayit?'Şifren en az 6 karakter olsun.':'';
  if((kapi||eski)&&!googleKoy.v){googleKoy.v=1;googleKoy($('#ggl'),j=>hesapIs('google',{jeton:j}))}
  if(d=='yer'&&!$('#isim').value&&OR.hes.ad)$('#isim').value=OR.hes.ad;if(v)$('#devam').textContent='Köye gir'+(v.ad?': '+v.ad:'');
  const gr=!OR.koy?'':d=='koy'?OR.koy.kisi[v.id]?.b?' İsteğin köyün yöneticisinde. Onaylayınca Köye gir düğmesiyle başlarsın.':'':{onay:' Yeni gelenleri köyün yöneticisi onaylıyor.',kapali:' Köy şu an yeni oyuncu almıyor.'}[OR.koy.giris]||'';
@@ -192,3 +192,11 @@ const oyuncular=()=>{"""),
 ("giris();if(OR)koyOku();","giris();if(OR){koyOku();OR.ayar()}"),
 ("OR.yonet('cikar',{kim:+d.n}),'Evi","OR.yonet('cikar',{kim:+d.n}).then(()=>{OR.hesT=0}),'Evi"),
 ])
+
+# bir karedeki hata oyunu dondurmasın: döngü sürer, hata bir kez yazılır
+yama('arayuz.js',[("son=t;adim(dt);S.ciz(dt);etYer();paraYaz(dt);sesAdim(dt);requestAnimationFrame(kare)}","son=t;requestAnimationFrame(kare);for(const f of[adim,S.ciz,etYer,paraYaz,sesAdim])try{f(dt)}catch(e){if(!kare.h?.has(e.message)){(kare.h=kare.h||new Set()).add(e.message);console.error('kare',e);if(window.HATA_AT)setTimeout(()=>{throw e})}}}")])
+# sayfadaki kalıcı adlar ekran şablonlarındakilerle çakışmasın
+import glob
+sabit=re.findall(r'\bid="([^"$]+)"',open(D+'index.html',encoding='utf8').read());hepsi=sabit+[i for f in glob.glob(D+'*.js') if 'three' not in f for i in set(re.findall(r'\bid=\\?"([^"$\\]+)"',open(f,encoding='utf8').read()))]
+cift={i for i in hepsi if hepsi.count(i)>1}
+if cift: raise SystemExit('aynı ad iki yerde: '+', '.join(sorted(cift)))
